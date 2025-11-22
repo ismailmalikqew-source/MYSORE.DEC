@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MYSORE - Event Planning & Design</title>
+    <!-- Load Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load updated fonts: Playfair Display (for headers), and Inter (for body) --><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Define the custom font family for the elegant titles (H1, H2, etc.) */
+        .font-decorative {
+            font-family: 'Playfair Display', serif;
+        }
+        /* Define the main font for body and utility text */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom color palette: Dark Green and Vanilla */
+        .bg-vanilla { background-color: #F3EFE0; } /* Vanilla (Main Light Background) */
+        .bg-dark-green-muted { background-color: #3A5A40; } /* Muted Green Accent Background */
+        .text-dark-green { color: #1E4D2B; } /* Dark Green Primary Text/Accent */
+        .border-dark-green { border-color: #1E4D2B; }
+        .hover\:bg-dark-green-muted:hover { background-color: #3A5A40; }
+        .hover\:text-dark-green:hover { color: #1E4D2B; }
+
+        /* Custom Hover/Focus Effect for Service Cards (The "Reflector" Effect) */
+        /* Updated to include the :focus state */
+        .card-hover-effect:hover, .card-hover-effect:focus {
+            /* Shadow in dark green and slight scale up */
+            box-shadow: 0 10px 20px -5px rgba(30, 77, 43, 0.4), 0 5px 10px -5px rgba(30, 77, 43, 0.2); 
+            transform: scale(1.02);
+            /* Remove default focus outline to rely on the visual scale/shadow */
+            outline: none; 
+        }
+        
+        /* Utility to hide scrollbar while retaining scrolling functionality */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+    </style>
+</head>
+<body class="bg-vanilla text-stone-900">
+
+    <!-- Header & Navigation (Updated for Mobile Responsiveness) --><header class="py-6 px-4 md:px-8 border-b border-stone-200/50 sticky top-0 z-10 bg-vanilla/95 backdrop-blur-sm">
+        <div class="max-w-7xl mx-auto">
+            <!-- Top Row: Logo, Desktop Nav, Mobile Button --><div class="flex justify-between items-center">
+                <!-- Brand Name MYSORE with Dark Green text (NOW USING Playfair Display font-decorative) --><div class="flex flex-col items-start">
+                    <div class="text-3xl font-decorative font-extrabold text-dark-green tracking-wider">MYSORE</div>
+                    <!-- Small Tapering Curve Line SVG (Thick on left, thin on right) --><svg width="70" height="8" viewBox="0 0 70 8" fill="none" xmlns="http://www.w3.org/2000/svg" class="mt-[-3px] ml-1">
+                        <!-- Path creates a filled shape that tapers from left (thicker) to right (thinne --><path d="M0 7 C 20 2, 40 2, 70 7 L 70 6 C 40 1, 20 1, 0 6 Z" fill="#1E4D2B"/>
+                    </svg>
+                </div>
+                
+                <!-- Desktop Navigation --><nav class="hidden md:flex space-x-8 uppercase text-sm font-medium text-stone-700">
+                    <a href="#" class="hover:text-dark-green transition duration-300">Home</a>
+                    <a href="#services" class="hover:text-dark-green transition duration-300">Services</a>
+                    <a href="#latest-work" class="hover:text-dark-green transition duration-300">Gallery</a>
+                    <a href="#contact" class="hover:text-dark-green transition duration-300">Contact</a>
+                </nav>
+
+                <!-- Mobile Menu Icon (Only visible on small screens) --><button id="mobile-menu-button" onclick="toggleMobileMenu()" class="md:hidden text-2xl text-stone-700 hover:text-dark-green transition duration-300 focus:outline-none" aria-label="Toggle navigation menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Mobile Menu Content (Initially hidden, appears when toggleMobileMenu is called) --><nav id="mobile-menu" class="hidden w-full mt-4 border-t border-stone-200 pt-4 flex-col items-start">
+                <a href="#" onclick="toggleMobileMenu()" class="py-2 text-stone-700 hover:text-dark-green transition duration-300 uppercase text-sm font-medium w-full">Home</a>
+                <a href="#services" onclick="toggleMobileMenu()" class="py-2 text-stone-700 hover:text-dark-green transition duration-300 uppercase text-sm font-medium w-full">Services</a>
+                <a href="#latest-work" onclick="toggleMobileMenu()" class="py-2 text-stone-700 hover:text-dark-green transition duration-300 uppercase text-sm font-medium w-full">Gallery</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="py-2 text-stone-700 hover:text-dark-green transition duration-300 uppercase text-sm font-medium w-full">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section --><section class="relative w-full h-[60vh] md:h-[80vh] flex items-center justify-center p-4">
+        <!-- Background Image updated with user's provided URL --><div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://i.pinimg.com/1200x/5b/2a/5b/5b2a5b3dbdc9cf54c8a875a6e4d4b103.jpg');" 
+             onerror="this.style.backgroundImage='url(https://placehold.co/1400x800/3A5A40/F3EFE0?text=Elegant+Wedding+Setup)'"></div>
+        
+        <!-- Dark Overlay for Elegance --><div class="absolute inset-0 bg-stone-900/40"></div>
+        
+        <div class="relative z-10 text-center max-w-3xl p-6 rounded-lg">
+            <h1 class="font-decorative text-5xl md:text-7xl font-bold text-white mb-6 uppercase tracking-wider leading-tight">
+                Event Planning <br> & Design
+            </h1>
+            <p class="text-white/80 text-lg mb-8 max-w-md mx-auto">
+                Crafting truly unique, unforgettable events tailored to your vision and flawlessly executed from start to finish.
+            </p>
+            <!-- Button with Vanilla background and Dark Green text - now links to Services --><a href="#services" class="inline-block px-8 py-3 bg-vanilla text-dark-green font-medium uppercase text-sm tracking-widest rounded-full shadow-lg hover:bg-white transition duration-300 transform hover:scale-[1.03]">
+                Discover More
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section Placeholder (New) --><section id="about" class="py-16 px-4 md:px-8 bg-vanilla">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="font-decorative text-4xl md:text-5xl font-bold text-dark-green mb-4">
+                Our Story
+            </h2>
+            <p class="text-stone-700 max-w-2xl mx-auto">
+                [This is the placeholder for the About section. Tell your clients about your passion, mission, and why MYSORE is the right choice for their event.]
+            </p>
+        </div>
+    </section>
+
+    <!-- Services Section with Horizontal Scroll --><section id="services" class="py-20 bg-dark-green-muted">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="font-decorative text-4xl md:text-5xl font-bold text-white mb-4 px-4 md:px-8">
+                Wedding & Event Packages
+            </h2>
+            <p class="text-white/80 mb-12 max-w-2xl mx-auto px-4 md:px-8">
+                From full-service coordination to day-of management, find the perfect level of support for your celebration.
+            </p>
+            
+            <!-- Horizontal Scrolling Container (Standard scroll restored) -->
+            <div id="service-scroll-container" class="flex space-x-8 overflow-x-auto pb-6 scrollbar-hide px-4 md:px-8 justify-start">
+                
+                <!-- Service 1: Wedding (Focusable) --><div class="bg-stone-50 p-6 rounded-xl shadow-lg transition duration-300 flex flex-col items-center text-center card-hover-effect flex-shrink-0 w-80" tabindex="0">
+                    <h3 class="font-decorative text-2xl font-semibold text-dark-green mb-4">Wedding</h3>
+                    <img src="https://i.pinimg.com/736x/81/39/4b/81394b67db1943838c1f96131a58dec9.jpg" 
+                             alt="Elegant Wedding Floral Archway" 
+                             class="w-full h-48 object-cover rounded-lg mb-4">
+                    <p class="text-sm text-stone-600 flex-grow">Complete planning and design from concept creation through post-event wrap-up, ensuring every detail of your special day is perfect.</p>
+                </div>
+
+                <!-- Service 2: Nikkah (Focusable) --><div class="bg-stone-50 p-6 rounded-xl shadow-lg transition duration-300 flex flex-col items-center text-center card-hover-effect flex-shrink-0 w-80" tabindex="0">
+                    <h3 class="font-decorative text-2xl font-semibold text-dark-green mb-4">Nikkah</h3>
+                    <img src="https://i.pinimg.com/1200x/59/81/70/598170a54237b00f622abc25218a8319.jpg" 
+                             alt="Elegant Event Setup" 
+                             class="w-full h-48 object-cover rounded-lg mb-4">
+                    <p class="text-sm text-stone-600 flex-grow">Focused support for the spiritual ceremony, ensuring every detail is handled with care and respect, creating a beautiful and sacred atmosphere.</p>
+                </div>
+
+                <!-- Service 3: Walima (Focusable) --><div class="bg-stone-50 p-6 rounded-xl shadow-lg transition duration-300 flex flex-col items-center text-center card-hover-effect flex-shrink-0 w-80" tabindex="0">
+                    <h3 class="font-decorative text-2xl font-semibold text-dark-green mb-4">Walima</h3>
+                    <img src="https://i.pinimg.com/736x/c7/e5/35/c7e535be922ff4ae1ff2c139b96cf5f3.jpg" 
+                             alt="Walima Reception Setup" 
+                             class="w-full h-48 object-cover rounded-lg mb-4">
+                    <p class="text-sm text-stone-600 flex-grow">Seamless execution of the reception, handling logistics, vendors, and guest experience to ensure a grand and memorable celebration.</p>
+                </div>
+
+                <!-- Service 4: Qawali Night (Focusable) --><div class="bg-stone-50 p-6 rounded-xl shadow-lg transition duration-300 flex flex-col items-center text-center card-hover-effect flex-shrink-0 w-80" tabindex="0">
+                    <h3 class="font-decorative text-2xl font-semibold text-dark-green mb-4">Qawali Night</h3>
+                    <img src="https://i.pinimg.com/1200x/88/7e/4c/887e4c95c17d19d0f3d616128d5068f7.jpg" 
+                             alt="Qawali Night Setup Placeholder" 
+                             class="w-full h-48 object-cover rounded-lg mb-4">
+                    <p class="text-sm text-stone-600 flex-grow">Organizing mesmerizing musical evenings with traditional Qawali performances, focusing on superior sound, lighting, and comfortable seating.</p>
+                </div>
+                
+                <!-- Service 5: Birthday Celebration (Focusable) --><div class="bg-stone-50 p-6 rounded-xl shadow-lg transition duration-300 flex flex-col items-center text-center card-hover-effect flex-shrink-0 w-80" tabindex="0">
+                    <h3 class="font-decorative text-2xl font-semibold text-dark-green mb-4">Birthday Celebration</h3>
+                    <img src="https://i.pinimg.com/736x/06/b2/08/06b208aec23f1b6302a0b348567d122b.jpg" 
+                             alt="Birthday Party Placeholder" 
+                             class="w-full h-48 object-cover rounded-lg mb-4">
+                    <p class="text-sm text-stone-600 flex-grow">Full-scale birthday party planning for all ages, managing themes, decor, entertainment, and catering for a joyful and seamless event.</p>
+                </div>
+
+                <!-- Service 6: Family Dinner / Reunion (Focusable) --><div class="bg-stone-50 p-6 rounded-xl shadow-lg transition duration-300 flex flex-col items-center text-center card-hover-effect flex-shrink-0 w-80" tabindex="0">
+                    <h3 class="font-decorative text-2xl font-semibold text-dark-green mb-4">Family Dinner / Reunion</h3>
+                    <img src="https://i.pinimg.com/736x/ad/06/da/ad06da0a2c3614e81d423d72353ca3a6.jpg" 
+                             alt="Family Dinner Placeholder" 
+                             class="w-full h-48 object-cover rounded-lg mb-4">
+                    <p class="text-sm text-stone-600 flex-grow">Creating elegant and intimate settings for family gatherings and reunions, handling menu selection, seating arrangements, and ambiance.</p>
+                </div>
+
+            </div>
+            
+        </div>
+    </section>
+    
+    <!-- Latest Posts Section / Gallery --><section id="latest-work" class="py-20 px-4 md:px-8 bg-vanilla">
+        <div class="max-w-7xl mx-auto text-center">
+            <h2 class="font-decorative text-4xl md:text-5xl font-bold text-dark-green mb-4">
+                See Our Latest Work in Action
+            </h2>
+            <p class="text-stone-600 mb-12 max-w-2xl mx-auto">
+                Discover the unforgettable moments and intricate designs from our recent celebrations.
+            </p>
+
+            <!-- Container for single centered post --><div class="flex justify-center">
+                <!-- Post 1: Live Instagram Post Embed (Now the only item) --><div class="bg-white rounded-xl shadow-lg overflow-hidden transform hover:scale-[1.02] transition duration-300 w-full md:max-w-sm">
+                    <div class="w-full">
+                        <iframe 
+                            src="https://www.instagram.com/p/DROUp8UDFMv/embed/"
+                            style="width: 100%; min-height: 500px; display: block;" 
+                            frameborder="0" 
+                            scrolling="no"
+                            allowfullscreen 
+                            allow="autoplay; encrypted-media; picture-in-picture"
+                            title="Latest Instagram Post from MYSORE">
+                        </iframe>
+                    </div>
+                    <div class="p-6 text-center">
+                        <h3 class="font-decorative text-xl font-semibold text-dark-green mb-2">Featured Instagram Post</h3>
+                        <p class="text-sm text-stone-600">Click to view the details of this special celebration!</p>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Call to Action / Footer --><footer id="contact" class="bg-dark-green-muted py-12 px-4 md:px-8 mt-16">
+        <div class="max-w-7xl mx-auto text-center">
+            <h4 class="font-decorative text-3xl font-bold text-white mb-3">
+                Ready to Start Planning?
+            </h4>
+            <p class="text-white/80 mb-8">
+                Let us transform your event dreams into a stunning reality.
+            </p>
+            <!-- Button with white background and Dark Green text. This link initiates a WhatsApp chat with 03377151222 (using the international format 923377151222). --><a href="https://wa.me/923377151222" target="_blank" class="inline-block px-10 py-3 bg-white text-dark-green font-semibold uppercase text-sm tracking-widest rounded-full shadow-lg hover:bg-stone-200 transition duration-300">
+                Contact Us
+            </a>
+
+            <!-- NEW: CEO Name --><p class="text-sm font-semibold mt-8 text-white/70">
+                Led by TAHIR MALIK
+            </p>
+
+            <!-- Location Text: UPDATED WITH NEW KARACHI ADDRESS --><div class="mt-4 text-center text-white/90">
+                <p class="font-medium flex items-center justify-center text-lg">
+                    <!-- Location Icon --><svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <span class="text-left">
+                        124-Z Adamjee Nagar Tipu Sultan Road, <br class="block" />
+                        Karachi, Pakistan 75300
+                    </span>
+                </p>
+            </div>
+
+            <!-- Footer Links/Copyright: UPDATED WITH "SINCE 1975" --><div class="mt-10 pt-6 border-t border-white/20 text-sm text-white/70">
+                <p class="mb-2">Since 1975 | &copy; 2025 MYSORE Event Planning & Design. All Rights Reserved.</p>
+                <div class="space-x-4 mt-2">
+                    <a href="#" class="hover:text-white transition duration-300">Privacy Policy</a>
+                    <span class="opacity-50">|</span>
+                    <a href="#" class="hover:text-white transition duration-300">Terms of Use</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * Toggles the visibility of the mobile navigation menu.
+         * Toggles between 'hidden' and 'flex flex-col' for visibility and layout.
+         */
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            // Toggle the 'hidden' class to show/hide the menu
+            menu.classList.toggle('hidden');
+            
+            // Explicitly ensure 'flex' and 'flex-col' are present when visible
+            if (!menu.classList.contains('hidden')) {
+                menu.classList.add('flex');
+                menu.classList.add('flex-col');
+            } else {
+                menu.classList.remove('flex');
+                menu.classList.remove('flex-col');
+            }
+        }
+    </script>
+
+</body>
+</html>
